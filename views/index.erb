@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Sinatra Todo アプリ</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background: #f9f9f9; }
+        .container { max-width: 500px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        ul { list-style: none; padding: 0; }
+        li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        button { color: red; cursor: pointer; border: none; background: none; }
+        input[type="text"] { width: 70%; padding: 8px; }
+        input[type="submit"] { padding: 8px 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Todo List</h1>
+
+        <form action="/add" method="POST">
+            <input type="text" name="title" placeholder="新しいタスクを入力" required>
+            <input type="submit" value="追加">
+        </form>
+
+        <ul>
+            <% @todos.each do |todo| %>
+                <li>
+                    <span><%= todo[:title] %></span>
+                    <form action="/delete/<%= todo[:id] %>" method="POST" style="display:inline;">
+                        <button type="submit">削除</button>
+                    </form>
+                </li>
+            <% end %>
+        </ul>
+    </div>
+</body>
+</html>
